@@ -8,10 +8,10 @@ type MovieStore = {
   hasLoaded: boolean;
   error: string | null;
   loadMovies: () => Promise<void>;
-  addMovie: (input: MovieInput) => Movie;
-  updateMovie: (movieId: string, input: MovieInput) => void;
-  toggleMovieStatus: (movieId: string) => void;
-  deleteMovie: (movieId: string) => void;
+  addMovie: (input: MovieInput) => Promise<Movie>;
+  updateMovie: (movieId: string, input: MovieInput) => Promise<void>;
+  toggleMovieStatus: (movieId: string) => Promise<void>;
+  deleteMovie: (movieId: string) => Promise<void>;
 };
 
 export const useMovieStore = create<MovieStore>((set, get) => ({
@@ -34,27 +34,33 @@ export const useMovieStore = create<MovieStore>((set, get) => ({
     }
   },
 
-  addMovie: (input) => {
-    const movies = movieService.addMovie(get().movies, input);
-    set({ movies });
-    return movies[0];
+  addMovie: async (input) => {
+    const movie = await movieService.createMovie(input);
+    set((state) => ({ movies: [movie, ...state.movies], error: null }));
+    return movie;
   },
 
-  updateMovie: (movieId, input) => {
-    const movies = movieService.updateMovie(get().movies, movieId, input);
-    set({ movies });
+  updateMovie: async (movieId, input) => {
+    const updatedMovie = await movieService.updateMovieById(movieId, input);
+    set((state) => ({
+      movies: state.movies.map((movie) => movie.id === movieId ? updatedMovie : movie),
+      error: null,
+    }));
   },
 
-  toggleMovieStatus: (movieId) => {
+  toggleMovieStatus: async (movieId) => {
     const movie = get().movies.find((item) => item.id === movieId);
     if (!movie) throw new Error('That movie is no longer in your collection.');
     const status = movie.status === 'Watched' ? 'Watchlist' : 'Watched';
-    const movies = movieService.setMovieStatus(get().movies, movieId, status);
-    set({ movies });
+    const updatedMovie = await movieService.updateMovieById(movieId, { status });
+    set((state) => ({
+      movies: state.movies.map((item) => item.id === movieId ? updatedMovie : item),
+      error: null,
+    }));
   },
 
-  deleteMovie: (movieId) => {
-    const movies = movieService.deleteMovie(get().movies, movieId);
-    set({ movies });
+  deleteMovie: async (movieId) => {
+    await movieService.deleteMovieById(movieId);
+    set((state) => ({ movies: state.movies.filter((movie) => movie.id !== movieId), error: null }));
   },
 }));

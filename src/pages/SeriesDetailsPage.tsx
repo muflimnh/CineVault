@@ -1,39 +1,79 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import MoviePoster from '../components/MoviePoster';
-import type { TVSeries } from '../types/series';
+import {
+  getNextUnwatchedEpisode,
+  getSeasonProgress,
+  getSeriesProgress,
+} from '../services/seriesService';
+import { useSeriesStore } from '../stores/seriesStore';
+import type { SeriesWatchStatus } from '../types/series';
 
 function SeriesDetailsPage() {
   const { seriesId } = useParams<{ seriesId: string }>();
-  const [series, setSeries] = useState<TVSeries[] | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const navigate = useNavigate();
+  const series = useSeriesStore((state) => state.series);
+  const loading = useSeriesStore((state) => state.isLoading);
+  const hasLoaded = useSeriesStore((state) => state.hasLoaded);
+  const error = useSeriesStore((state) => state.error);
+  const loadSeries = useSeriesStore((state) => state.loadSeries);
+  const setEpisodeWatched = useSeriesStore((state) => state.setEpisodeWatched);
+  const setSeriesStatus = useSeriesStore((state) => state.setSeriesStatus);
+  const deleteSeries = useSeriesStore((state) => state.deleteSeries);
+  const [actionError, setActionError] = useState('');
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    const controller = new AbortController();
-    setSeries(null);
-    setLoading(true);
-    setError('');
+    void loadSeries();
+  }, [loadSeries]);
 
-    fetch('./data/series.json', { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error('Could not load the Marvel series collection.');
-        return response.json() as Promise<TVSeries[]>;
-      })
-      .then(setSeries)
-      .catch((reason: unknown) => {
-        if (reason instanceof Error && reason.name !== 'AbortError') {
-          setError(reason.message);
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
+  const show = series.find((item) => item.id === seriesId);
+  const progress = show ? getSeriesProgress(show) : null;
+  const nextEpisode = show ? getNextUnwatchedEpisode(show) : null;
 
-    return () => controller.abort();
-  }, [seriesId]);
+  async function handleEpisodeToggle(seasonNumber: number, episodeNumber: number, watched: boolean) {
+    if (!seriesId) return;
+    setActionError('');
+    setSaving(true);
+    try {
+      await setEpisodeWatched(seriesId, seasonNumber, episodeNumber, watched);
+    } catch (reason: unknown) {
+      setActionError(reason instanceof Error ? reason.message : 'Could not update episode progress.');
+    } finally {
+      setSaving(false);
+    }
+  }
 
-  const show = series?.find((item) => item.id === seriesId);
+  async function handleStatusToggle() {
+    if (!seriesId || !show) return;
+    setActionError('');
+    setSaving(true);
+    const nextStatus: SeriesWatchStatus = show.status === 'Watched' ? 'Watchlist' : 'Watched';
+    try {
+      await setSeriesStatus(seriesId, nextStatus);
+    } catch (reason: unknown) {
+      setActionError(reason instanceof Error ? reason.message : 'Could not update series status.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleDelete() {
+    if (!seriesId || !show || !window.confirm(`Delete “${show.title}” and its episode progress?`)) return;
+    try {
+      await deleteSeries(seriesId);
+      navigate('/series');
+    } catch (reason: unknown) {
+      setActionError(reason instanceof Error ? reason.message : 'Could not delete the series.');
+    }
+  }
+
+  function handleContinue() {
+    if (!nextEpisode) return;
+    const target = document.getElementById(`season-${nextEpisode.seasonNumber}-episode-${nextEpisode.episodeNumber}`);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target?.focus({ preventScroll: true });
+  }
 
   return (
     <section className="movie-details-page" aria-labelledby="series-details-heading">
@@ -41,14 +81,15 @@ function SeriesDetailsPage() {
         <span aria-hidden="true">←</span> Back to Marvel Series
       </Link>
 
-      {loading ? (
+      {loading || (!hasLoaded && !error) ? (
         <p className="series-page-message" role="status">Loading series details…</p>
       ) : error ? (
         <div className="series-page-message" role="alert">
           <h2 id="series-details-heading">Series details unavailable</h2>
           <p>{error}</p>
+          <button type="button" className="movie-filter" onClick={() => void loadSeries()}>Try again</button>
         </div>
-      ) : !show ? (
+      ) : !show || !progress ? (
         <div className="series-page-message" role="status">
           <p className="eyebrow">CINEVAULT SERIES COLLECTION</p>
           <h2 id="series-details-heading">Series not found</h2>
@@ -56,12 +97,7 @@ function SeriesDetailsPage() {
         </div>
       ) : (
         <article className="series-details-card">
-          <MoviePoster
-            className="series-detail-poster"
-            poster={show.poster}
-            title={show.title}
-            loading="eager"
-          />
+          <MoviePoster className="series-detail-poster" poster={show.poster} title={show.title} loading="eager" />
           <div className="series-detail-copy">
             <p className="eyebrow">CINEVAULT SERIES DETAILS</p>
             <h2 id="series-details-heading">{show.title}</h2>
@@ -72,37 +108,68 @@ function SeriesDetailsPage() {
               <h3>Overview</h3>
               <p>{show.description}</p>
             </div>
-            <dl className="movie-detail-metadata">
-              <div>
-                <dt>Seasons</dt>
-                <dd>{show.numberOfSeasons}</dd>
+
+            <section className="series-progress" aria-labelledby="series-progress-heading">
+              <div className="series-progress-heading">
+                <h3 id="series-progress-heading">Series progress</h3>
+                <span>{progress.watched} of {progress.total} episodes · {progress.percent}%</span>
               </div>
-              <div>
-                <dt>Status</dt>
-                <dd>
-                  <span className={`series-status${show.status === 'Watchlist' ? ' series-status-watchlist' : ''}`}>
-                    {show.status}
-                  </span>
-                </dd>
-              </div>
-            </dl>
+              <progress value={progress.watched} max={Math.max(progress.total, 1)} aria-label={`${show.title} viewing progress`} />
+              {nextEpisode ? (
+                <button className="series-continue-link" type="button" onClick={handleContinue}>
+                  Continue from Season {nextEpisode.seasonNumber}, Episode {nextEpisode.episodeNumber}
+                </button>
+              ) : (
+                <p className="series-complete-message">You have watched every episode.</p>
+              )}
+            </section>
+
+            <div className="series-detail-actions">
+              <button type="button" disabled={saving} onClick={() => void handleStatusToggle()}>
+                Mark all {show.status === 'Watched' ? 'Watchlist' : 'Watched'}
+              </button>
+              <Link to={`/series/${show.id}/edit`}>Edit Series</Link>
+              <button type="button" className="series-delete-button" onClick={() => void handleDelete()}>
+                Delete Series
+              </button>
+            </div>
+            {actionError && <p className="form-error" role="alert">{actionError}</p>}
+
             <section className="series-seasons" aria-labelledby="seasons-heading">
-              <h3 id="seasons-heading">Seasons</h3>
-              {show.seasons.map((season) => (
-                <article className="series-season-row" key={season.seasonNumber}>
-                  <MoviePoster
-                    className="series-season-poster"
-                    poster={season.poster ?? show.poster}
-                    title={`${show.title}, Season ${season.seasonNumber}`}
-                  />
-                  <div className="series-season-copy">
-                    <p>Season {season.seasonNumber} · {season.releaseYear}</p>
-                    <span className={`series-status${season.status === 'Watchlist' ? ' series-status-watchlist' : ''}`}>
-                      {season.status}
-                    </span>
-                  </div>
-                </article>
-              ))}
+              <h3 id="seasons-heading">Seasons and Episodes</h3>
+              {show.seasons.map((season) => {
+                const seasonProgress = getSeasonProgress(season);
+                return (
+                  <article className="series-season-panel" key={season.seasonNumber}>
+                    <div className="series-season-heading">
+                      <div>
+                        <h4>Season {season.seasonNumber}</h4>
+                        <p>{season.releaseYear} · {seasonProgress.watched} / {seasonProgress.total} episodes watched</p>
+                      </div>
+                      <span className={`series-status${season.status === 'Watchlist' ? ' series-status-watchlist' : ''}`}>
+                        {season.status}
+                      </span>
+                    </div>
+                    <progress value={seasonProgress.watched} max={Math.max(seasonProgress.total, 1)} aria-label={`Season ${season.seasonNumber} progress`} />
+                    <ol className="series-episode-list" aria-label={`Season ${season.seasonNumber} episodes`}>
+                      {season.episodes.map((episode) => (
+                        <li id={`season-${season.seasonNumber}-episode-${episode.episodeNumber}`} key={episode.episodeNumber} tabIndex={-1}>
+                          <span>Episode {episode.episodeNumber}</span>
+                          <button
+                            type="button"
+                            aria-pressed={episode.watched}
+                            aria-label={`${episode.watched ? 'Mark unwatched' : 'Mark watched'}: Season ${season.seasonNumber}, Episode ${episode.episodeNumber}`}
+                            disabled={saving}
+                            onClick={() => void handleEpisodeToggle(season.seasonNumber, episode.episodeNumber, !episode.watched)}
+                          >
+                            {episode.watched ? 'Mark unwatched' : 'Mark watched'}
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  </article>
+                );
+              })}
             </section>
           </div>
         </article>

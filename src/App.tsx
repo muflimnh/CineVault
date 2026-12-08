@@ -5,6 +5,7 @@ import MovieDetailsPage from './pages/MovieDetailsPage';
 import SeriesPage from './pages/SeriesPage';
 import SeriesDetailsPage from './pages/SeriesDetailsPage';
 import MovieFormPage from './pages/MovieFormPage';
+import SeriesFormPage from './pages/SeriesFormPage';
 
 type PlaceholderPageProps = {
   eyebrow: string;
@@ -50,6 +51,8 @@ function App() {
         <Route path="movies/:movieId/edit" element={<MovieFormPage mode="edit" />} />
         <Route path="movies/:movieId" element={<MovieDetailsPage />} />
         <Route path="series" element={<SeriesPage />} />
+        <Route path="series/new" element={<SeriesFormPage mode="add" />} />
+        <Route path="series/:seriesId/edit" element={<SeriesFormPage mode="edit" />} />
         <Route path="series/:seriesId" element={<SeriesDetailsPage />} />
         <Route
           path="login"

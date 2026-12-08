@@ -3,6 +3,11 @@ import type { Movie } from '../types/movie';
 export type MovieInput = Omit<Movie, 'id' | 'dateAdded'>;
 
 const STORAGE_KEY = 'cinevault.movies.v1';
+const API_DELAY_MS = 150;
+
+function waitForApi(): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, API_DELAY_MS));
+}
 
 function isMovie(value: unknown): value is Movie {
   if (typeof value !== 'object' || value === null) return false;
@@ -27,24 +32,40 @@ function isMovieList(value: unknown): value is Movie[] {
 }
 
 function readSavedMovies(): Movie[] | null {
-  const saved = window.localStorage.getItem(STORAGE_KEY);
+  let saved: string | null;
+  try {
+    saved = window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    throw new Error('CineVault could not read saved movie data from this browser. Check your browser storage settings and try again.');
+  }
+
   if (saved === null) return null;
 
-  const parsed: unknown = JSON.parse(saved);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(saved);
+  } catch {
+    throw new Error('Saved movie data is invalid or corrupted. Restore valid data or clear CineVault’s saved movie data to continue.');
+  }
+
   if (!isMovieList(parsed)) {
-    throw new Error('Saved movie data is invalid. Clear CineVault movie data and reload.');
+    throw new Error('Saved movie data is invalid or corrupted. Restore valid data or clear CineVault’s saved movie data to continue.');
   }
 
   const ids = new Set(parsed.map((movie) => movie.id));
   if (ids.size !== parsed.length) {
-    throw new Error('Saved movie data contains duplicate IDs. Clear CineVault movie data and reload.');
+    throw new Error('Saved movie data contains duplicate IDs. Restore valid data or clear CineVault’s saved movie data to continue.');
   }
 
   return parsed;
 }
 
 function saveMovies(movies: Movie[]): void {
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+  } catch {
+    throw new Error('CineVault could not save your movie changes in this browser. Check available storage and browser settings, then try again.');
+  }
 }
 
 function createId(): string {
@@ -72,17 +93,52 @@ function preventDuplicateTitle(movies: Movie[], input: MovieInput, exceptId?: st
 
 export const movieService = {
   async loadMovies(): Promise<Movie[]> {
+    await waitForApi();
     const savedMovies = readSavedMovies();
     if (savedMovies) return savedMovies;
 
-    const response = await fetch('./data/movies.json');
+    let response: Response;
+    try {
+      response = await fetch('./data/movies.json');
+    } catch {
+      throw new Error('Could not connect to the movie dataset. Check your connection and try again.');
+    }
     if (!response.ok) throw new Error('Could not load the movie collection.');
 
-    const data: unknown = await response.json();
+    let data: unknown;
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error('The movie dataset could not be read. Check that movies.json contains valid JSON.');
+    }
     if (!isMovieList(data)) throw new Error('The movie dataset has an unexpected format.');
 
     saveMovies(data);
     return data;
+  },
+
+  async getMovieById(movieId: string): Promise<Movie | null> {
+    const movies = await movieService.loadMovies();
+    return movies.find((movie) => movie.id === movieId) ?? null;
+  },
+
+  async createMovie(input: MovieInput): Promise<Movie> {
+    const movies = await movieService.loadMovies();
+    const updatedMovies = movieService.addMovie(movies, input);
+    return updatedMovies[0];
+  },
+
+  async updateMovieById(movieId: string, input: Partial<MovieInput>): Promise<Movie> {
+    const movies = await movieService.loadMovies();
+    const updatedMovies = movieService.updateMovie(movies, movieId, input);
+    const updatedMovie = updatedMovies.find((movie) => movie.id === movieId);
+    if (!updatedMovie) throw new Error('That movie is no longer in your collection.');
+    return updatedMovie;
+  },
+
+  async deleteMovieById(movieId: string): Promise<void> {
+    const movies = await movieService.loadMovies();
+    movieService.deleteMovie(movies, movieId);
   },
 
   addMovie(movies: Movie[], input: MovieInput): Movie[] {

@@ -8,25 +8,32 @@ function MovieCard({ movie }: { movie: Movie }) {
   const toggleMovieStatus = useMovieStore((state) => state.toggleMovieStatus);
   const deleteMovie = useMovieStore((state) => state.deleteMovie);
   const [actionError, setActionError] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
 
-  function handleStatusToggle() {
+  async function handleStatusToggle() {
     setActionError('');
+    setIsSaving(true);
     try {
-      toggleMovieStatus(movie.id);
+      await toggleMovieStatus(movie.id);
     } catch (reason: unknown) {
       setActionError(reason instanceof Error ? reason.message : 'Could not update status.');
+    } finally {
+      setIsSaving(false);
     }
   }
 
-  function handleDelete() {
+  async function handleDelete() {
     const confirmed = window.confirm(`Delete “${movie.title}” from your collection?`);
     if (!confirmed) return;
 
     setActionError('');
+    setIsSaving(true);
     try {
-      deleteMovie(movie.id);
+      await deleteMovie(movie.id);
     } catch (reason: unknown) {
       setActionError(reason instanceof Error ? reason.message : 'Could not delete the movie.');
+    } finally {
+      setIsSaving(false);
     }
   }
 
@@ -48,14 +55,17 @@ function MovieCard({ movie }: { movie: Movie }) {
         >
           {movie.rating === null ? 'Not rated' : `★ ${movie.rating.toFixed(1)}`}
         </p>
+        <span className={`movie-status movie-status-${movie.status.toLowerCase()}`}>
+          {movie.status}
+        </span>
         <div className="movie-card-actions" aria-label={`${movie.title} actions`}>
-          <button type="button" onClick={handleStatusToggle}>
+          <button type="button" disabled={isSaving} onClick={() => void handleStatusToggle()}>
             Mark {movie.status === 'Watched' ? 'Watchlist' : 'Watched'}
           </button>
           <Link to={`/movies/${movie.id}/edit`} aria-label={`Edit ${movie.title}`}>
             Edit
           </Link>
-          <button className="movie-delete-button" type="button" onClick={handleDelete}>
+          <button className="movie-delete-button" type="button" disabled={isSaving} onClick={() => void handleDelete()}>
             Delete
           </button>
         </div>

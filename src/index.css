@@ -382,22 +382,62 @@ a:focus-visible {
 .series-page > .eyebrow { margin: 0; }
 .series-page h2 { margin: 10px 0; font: 700 clamp(36px, 5vw, 52px)/1.1 'Space Grotesk', sans-serif; letter-spacing: -.045em; }
 .series-intro { max-width: 680px; margin: 0 0 28px; color: #aaa7b8; line-height: 1.65; }
+.series-heading-row { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
+.series-add-link, .series-continue-link { display: inline-flex; width: fit-content; align-items: center; padding: 10px 14px; border-radius: 10px; color: #f8f4ff; background: #7655c4; font-size: 13px; font-weight: 700; }
+.series-continue-link { border: 0; cursor: pointer; }
+.series-add-link:hover, .series-continue-link:hover { background: #8969d8; }
+.series-controls { display: grid; gap: 10px; margin-bottom: 22px; }
 .series-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
 .series-card { min-width: 0; overflow: hidden; border: 1px solid rgba(190,170,255,.16); border-radius: 14px; background: rgba(255,255,255,.04); }
 .series-poster { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: #252330; }
 .series-card-copy { padding: 12px; }
 .series-card h3 { margin: 0 0 8px; font: 600 15px/1.35 'Space Grotesk', sans-serif; }
 .series-card p { margin: 4px 0; color: #aaa7b8; font-size: 12px; }
-.series-card-link { display: block; height: 100%; color: inherit; }
+.series-card-link { display: block; color: inherit; }
 .series-card-link:hover h3 { color: #d7c6ff; }
+.series-card-copy > .series-status { margin-top: 8px; }
+.series-card-actions, .series-detail-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.series-card-actions button, .series-card-actions a, .series-detail-actions button, .series-detail-actions a, .series-episode-list button, .series-remove-season { padding: 7px 9px; border: 1px solid rgba(190,170,255,.2); border-radius: 8px; color: #d8c8ff; background: rgba(255,255,255,.045); font-size: 11px; font-weight: 600; cursor: pointer; }
+.series-card-actions button:hover, .series-card-actions a:hover, .series-detail-actions button:hover, .series-detail-actions a:hover, .series-episode-list button:hover { background: rgba(142,100,255,.2); }
+.series-card-actions button:focus-visible, .series-detail-actions button:focus-visible, .series-episode-list button:focus-visible, .series-continue-link:focus-visible, .series-remove-season:focus-visible { outline: 2px solid #c8a9ff; outline-offset: 3px; }
+.series-delete-button, .series-remove-season { color: #ffb5bb !important; border-color: rgba(255,125,140,.25) !important; }
+.dashboard-actions a:nth-child(3) { background: #288d8b; }
 .series-details-card { display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); align-items: start; gap: clamp(24px, 4vw, 48px); padding: clamp(18px, 3vw, 34px); border: 1px solid rgba(190,170,255,.17); border-radius: 20px; background: rgba(255,255,255,.045); }
 .series-detail-poster { display: block; width: 100%; aspect-ratio: 2 / 3; border: 1px solid rgba(190,170,255,.15); border-radius: 14px; object-fit: cover; background: #252330; }
 .series-detail-copy { min-width: 0; padding: 8px 0; }
 .series-detail-copy > .eyebrow { margin: 0; font-size: 10px; }
 .series-detail-copy h2 { margin: 10px 0; font: 700 clamp(30px, 4vw, 48px)/1.1 'Space Grotesk', sans-serif; letter-spacing: -.04em; }
 .series-detail-description { margin: 24px 0; color: #aaa7b8; line-height: 1.7; }
-.series-seasons { display: grid; gap: 10px; margin-top: 26px; }
-.series-seasons h3 { margin: 0 0 4px; font: 600 18px 'Space Grotesk', sans-serif; }
+.series-progress { display: grid; gap: 9px; padding: 16px; border: 1px solid rgba(190,170,255,.15); border-radius: 13px; background: rgba(255,255,255,.035); }
+.series-progress-heading, .series-season-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.series-progress h3, .series-seasons > h3 { margin: 0; font: 600 18px 'Space Grotesk', sans-serif; }
+.series-progress-heading span, .series-season-heading p { color: #aaa7b8; font-size: 12px; }
+.series-progress progress, .series-season-panel progress { width: 100%; height: 8px; accent-color: #a98aff; }
+.series-complete-message { margin: 0; color: #9ae6d0; font-size: 13px; }
+.series-seasons { display: grid; gap: 12px; margin-top: 26px; }
+.series-season-panel { display: grid; gap: 12px; padding: 14px; border: 1px solid rgba(190,170,255,.14); border-radius: 13px; background: rgba(255,255,255,.025); }
+.series-season-heading h4 { margin: 0 0 4px; font: 600 15px 'Space Grotesk', sans-serif; }
+.series-season-heading p { margin: 0; }
+.series-episode-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.series-episode-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 8px; color: #d6d1e2; background: rgba(255,255,255,.035); font-size: 13px; scroll-margin-top: 24px; }
+.series-episode-list li:target { outline: 2px solid #c8a9ff; background: rgba(142,100,255,.14); }
+.series-form-page { max-width: 900px; padding: 34px 0 56px; }
+.series-form {
+  display: grid;
+  width: min(100%, 820px);
+  gap: 20px;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid rgba(190,170,255,.17);
+  border-radius: 18px;
+  background: rgba(255,255,255,.045);
+}
+.series-season-editor { display: grid; gap: 14px; padding: 18px; border: 1px solid rgba(190,170,255,.16); border-radius: 14px; }
+.series-season-editor legend { padding: 0 8px; font: 600 17px 'Space Grotesk', sans-serif; }
+.series-season-editor > p { margin: 0; color: #aaa7b8; font-size: 13px; }
+.series-form-season { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 12px; padding: 14px; border: 1px solid rgba(190,170,255,.12); border-radius: 11px; background: rgba(255,255,255,.025); }
+.series-form-season label { display: grid; gap: 7px; color: #c8c1d8; font-size: 13px; font-weight: 600; }
+.series-form-season input { width: 100%; min-width: 0; padding: 10px; border: 1px solid rgba(190,170,255,.22); border-radius: 8px; color: #f6f3ff; background: rgba(255,255,255,.05); }
+.series-remove-season { min-height: 38px; }
 .series-season-row { display: flex; align-items: center; gap: 14px; padding: 10px; border: 1px solid rgba(190,170,255,.14); border-radius: 12px; background: rgba(255,255,255,.035); }
 .series-season-poster { display: block; width: 64px; flex: 0 0 64px; aspect-ratio: 2 / 3; border-radius: 7px; object-fit: cover; background: #252330; }
 .series-season-copy { display: grid; justify-items: start; gap: 8px; }
@@ -516,6 +556,9 @@ a:focus-visible {
 
 @media (max-width: 760px) {
   .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .series-heading-row { align-items: flex-start; flex-direction: column; }
+  .series-form-season { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 680px) {
@@ -588,7 +631,11 @@ a:focus-visible {
 .movie-form button:focus-visible,
 .movie-form input:focus-visible,
 .movie-form select:focus-visible,
-.movie-form textarea:focus-visible {
+.movie-form textarea:focus-visible,
+.series-form button:focus-visible,
+.series-form input:focus-visible,
+.series-form select:focus-visible,
+.series-form textarea:focus-visible {
   outline: 2px solid #c8a9ff;
   outline-offset: 3px;
 }
@@ -606,6 +653,7 @@ a:focus-visible {
 }
 .movie-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .movie-form label { display: grid; align-content: start; gap: 8px; color: #d6d0e4; font-size: 13px; font-weight: 600; }
+.series-form > .movie-form-grid label { display: grid; align-content: start; gap: 8px; color: #d6d0e4; font-size: 13px; font-weight: 600; }
 .movie-form-wide { grid-column: 1 / -1; }
 .movie-form input,
 .movie-form select,
@@ -619,8 +667,23 @@ a:focus-visible {
   background: #191722;
   font: inherit;
 }
+.series-form input,
+.series-form select,
+.series-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid rgba(190,170,255,.22);
+  border-radius: 10px;
+  color: #f6f3ff;
+  background: #191722;
+  font: inherit;
+}
 .movie-form textarea { min-height: 128px; resize: vertical; line-height: 1.5; }
+.series-form textarea { min-height: 128px; resize: vertical; line-height: 1.5; }
 .movie-form option { color: #f6f3ff; background: #191722; }
+.series-form option { color: #f6f3ff; background: #191722; }
 .movie-form-actions { display: flex; justify-content: flex-end; margin-top: 22px; }
 .movie-form-submit {
   min-height: 44px;
@@ -634,6 +697,9 @@ a:focus-visible {
 }
 .movie-form-submit:hover { filter: brightness(1.08); }
 .form-error { margin: 0 0 14px; color: #ffabb7; font-size: 13px; line-height: 1.5; }
+.movie-field-error { color: #ffabb7; font-size: 12px; font-weight: 500; line-height: 1.4; }
+.movie-form input[aria-invalid="true"],
+.movie-form textarea[aria-invalid="true"] { border-color: rgba(255,117,139,.7); }
 
 @media (max-width: 560px) {
   .movie-form-grid { grid-template-columns: minmax(0, 1fr); }

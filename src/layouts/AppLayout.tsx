@@ -1,6 +1,7 @@
 import {
   CirclePlus,
   Clapperboard,
+  ListPlus,
   Film,
   LayoutDashboard,
   Tv,
@@ -13,6 +14,7 @@ const navigationItems = [
   { label: 'My Movies', to: '/movies', icon: Film },
   { label: 'Marvel Series', to: '/series', icon: Tv },
   { label: 'Add Movie', to: '/movies/new', icon: CirclePlus },
+  { label: 'Add Series', to: '/series/new', icon: ListPlus },
 ];
 
 type NavigationVariant = 'sidebar' | 'mobile';

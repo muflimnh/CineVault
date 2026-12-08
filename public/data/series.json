@@ -12,13 +12,65 @@
         "seasonNumber": 1,
         "releaseYear": 2021,
         "status": "Watched",
-        "poster": "https://cdn.marvel.com/content/2x/online_9.webp"
+        "poster": "https://cdn.marvel.com/content/2x/online_9.webp",
+        "episodes": [
+          {
+            "episodeNumber": 1,
+            "watched": true
+          },
+          {
+            "episodeNumber": 2,
+            "watched": true
+          },
+          {
+            "episodeNumber": 3,
+            "watched": true
+          },
+          {
+            "episodeNumber": 4,
+            "watched": true
+          },
+          {
+            "episodeNumber": 5,
+            "watched": true
+          },
+          {
+            "episodeNumber": 6,
+            "watched": true
+          }
+        ]
       },
       {
         "seasonNumber": 2,
         "releaseYear": 2023,
         "status": "Watched",
-        "poster": "https://lumiere-a.akamaihd.net/v1/images/en_loki-s2_poster_4993f17f.jpeg"
+        "poster": "https://lumiere-a.akamaihd.net/v1/images/en_loki-s2_poster_4993f17f.jpeg",
+        "episodes": [
+          {
+            "episodeNumber": 1,
+            "watched": true
+          },
+          {
+            "episodeNumber": 2,
+            "watched": true
+          },
+          {
+            "episodeNumber": 3,
+            "watched": true
+          },
+          {
+            "episodeNumber": 4,
+            "watched": true
+          },
+          {
+            "episodeNumber": 5,
+            "watched": true
+          },
+          {
+            "episodeNumber": 6,
+            "watched": true
+          }
+        ]
       }
     ]
   },
@@ -31,7 +83,49 @@
     "numberOfSeasons": 1,
     "status": "Watched",
     "seasons": [
-      { "seasonNumber": 1, "releaseYear": 2021, "status": "Watched" }
+      {
+        "seasonNumber": 1,
+        "releaseYear": 2021,
+        "status": "Watched",
+        "episodes": [
+          {
+            "episodeNumber": 1,
+            "watched": true
+          },
+          {
+            "episodeNumber": 2,
+            "watched": true
+          },
+          {
+            "episodeNumber": 3,
+            "watched": true
+          },
+          {
+            "episodeNumber": 4,
+            "watched": true
+          },
+          {
+            "episodeNumber": 5,
+            "watched": true
+          },
+          {
+            "episodeNumber": 6,
+            "watched": true
+          },
+          {
+            "episodeNumber": 7,
+            "watched": true
+          },
+          {
+            "episodeNumber": 8,
+            "watched": true
+          },
+          {
+            "episodeNumber": 9,
+            "watched": true
+          }
+        ]
+      }
     ]
   },
   {
@@ -43,7 +137,37 @@
     "numberOfSeasons": 1,
     "status": "Watched",
     "seasons": [
-      { "seasonNumber": 1, "releaseYear": 2021, "status": "Watched" }
+      {
+        "seasonNumber": 1,
+        "releaseYear": 2021,
+        "status": "Watched",
+        "episodes": [
+          {
+            "episodeNumber": 1,
+            "watched": true
+          },
+          {
+            "episodeNumber": 2,
+            "watched": true
+          },
+          {
+            "episodeNumber": 3,
+            "watched": true
+          },
+          {
+            "episodeNumber": 4,
+            "watched": true
+          },
+          {
+            "episodeNumber": 5,
+            "watched": true
+          },
+          {
+            "episodeNumber": 6,
+            "watched": true
+          }
+        ]
+      }
     ]
   },
   {
@@ -55,7 +179,37 @@
     "numberOfSeasons": 1,
     "status": "Watched",
     "seasons": [
-      { "seasonNumber": 1, "releaseYear": 2021, "status": "Watched" }
+      {
+        "seasonNumber": 1,
+        "releaseYear": 2021,
+        "status": "Watched",
+        "episodes": [
+          {
+            "episodeNumber": 1,
+            "watched": true
+          },
+          {
+            "episodeNumber": 2,
+            "watched": true
+          },
+          {
+            "episodeNumber": 3,
+            "watched": true
+          },
+          {
+            "episodeNumber": 4,
+            "watched": true
+          },
+          {
+            "episodeNumber": 5,
+            "watched": true
+          },
+          {
+            "episodeNumber": 6,
+            "watched": true
+          }
+        ]
+      }
     ]
   },
   {
@@ -67,7 +221,37 @@
     "numberOfSeasons": 1,
     "status": "Watched",
     "seasons": [
-      { "seasonNumber": 1, "releaseYear": 2022, "status": "Watched" }
+      {
+        "seasonNumber": 1,
+        "releaseYear": 2022,
+        "status": "Watched",
+        "episodes": [
+          {
+            "episodeNumber": 1,
+            "watched": true
+          },
+          {
+            "episodeNumber": 2,
+            "watched": true
+          },
+          {
+            "episodeNumber": 3,
+            "watched": true
+          },
+          {
+            "episodeNumber": 4,
+            "watched": true
+          },
+          {
+            "episodeNumber": 5,
+            "watched": true
+          },
+          {
+            "episodeNumber": 6,
+            "watched": true
+          }
+        ]
+      }
     ]
   },
   {
@@ -79,7 +263,37 @@
     "numberOfSeasons": 1,
     "status": "Watched",
     "seasons": [
-      { "seasonNumber": 1, "releaseYear": 2022, "status": "Watched" }
+      {
+        "seasonNumber": 1,
+        "releaseYear": 2022,
+        "status": "Watched",
+        "episodes": [
+          {
+            "episodeNumber": 1,
+            "watched": true
+          },
+          {
+            "episodeNumber": 2,
+            "watched": true
+          },
+          {
+            "episodeNumber": 3,
+            "watched": true
+          },
+          {
+            "episodeNumber": 4,
+            "watched": true
+          },
+          {
+            "episodeNumber": 5,
+            "watched": true
+          },
+          {
+            "episodeNumber": 6,
+            "watched": true
+          }
+        ]
+      }
     ]
   },
   {
@@ -91,7 +305,37 @@
     "numberOfSeasons": 1,
     "status": "Watched",
     "seasons": [
-      { "seasonNumber": 1, "releaseYear": 2023, "status": "Watched" }
+      {
+        "seasonNumber": 1,
+        "releaseYear": 2023,
+        "status": "Watched",
+        "episodes": [
+          {
+            "episodeNumber": 1,
+            "watched": true
+          },
+          {
+            "episodeNumber": 2,
+            "watched": true
+          },
+          {
+            "episodeNumber": 3,
+            "watched": true
+          },
+          {
+            "episodeNumber": 4,
+            "watched": true
+          },
+          {
+            "episodeNumber": 5,
+            "watched": true
+          },
+          {
+            "episodeNumber": 6,
+            "watched": true
+          }
+        ]
+      }
     ]
   },
   {
@@ -103,7 +347,49 @@
     "numberOfSeasons": 1,
     "status": "Watched",
     "seasons": [
-      { "seasonNumber": 1, "releaseYear": 2024, "status": "Watched" }
+      {
+        "seasonNumber": 1,
+        "releaseYear": 2024,
+        "status": "Watched",
+        "episodes": [
+          {
+            "episodeNumber": 1,
+            "watched": true
+          },
+          {
+            "episodeNumber": 2,
+            "watched": true
+          },
+          {
+            "episodeNumber": 3,
+            "watched": true
+          },
+          {
+            "episodeNumber": 4,
+            "watched": true
+          },
+          {
+            "episodeNumber": 5,
+            "watched": true
+          },
+          {
+            "episodeNumber": 6,
+            "watched": true
+          },
+          {
+            "episodeNumber": 7,
+            "watched": true
+          },
+          {
+            "episodeNumber": 8,
+            "watched": true
+          },
+          {
+            "episodeNumber": 9,
+            "watched": true
+          }
+        ]
+      }
     ]
   }
 ]

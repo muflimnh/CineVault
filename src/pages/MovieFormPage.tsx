@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import MovieForm from '../components/MovieForm';
 import { useMovieStore } from '../stores/movieStore';
@@ -16,7 +16,6 @@ function MovieFormPage({ mode }: MovieFormPageProps) {
   const loadMovies = useMovieStore((state) => state.loadMovies);
   const addMovie = useMovieStore((state) => state.addMovie);
   const updateMovie = useMovieStore((state) => state.updateMovie);
-  const [submissionError, setSubmissionError] = useState('');
 
   useEffect(() => {
     void loadMovies();
@@ -25,20 +24,15 @@ function MovieFormPage({ mode }: MovieFormPageProps) {
   const movie = movies.find((item) => item.id === movieId);
   const isEdit = mode === 'edit';
 
-  function handleSubmit(input: MovieInput) {
-    setSubmissionError('');
-    try {
-      if (isEdit && movieId) {
-        updateMovie(movieId, input);
-        navigate(`/movies/${movieId}`);
-        return;
-      }
-
-      const addedMovie = addMovie(input);
-      navigate(`/movies/${addedMovie.id}`);
-    } catch (reason: unknown) {
-      setSubmissionError(reason instanceof Error ? reason.message : 'Could not save the movie.');
+  async function handleSubmit(input: MovieInput): Promise<void> {
+    if (isEdit && movieId) {
+      await updateMovie(movieId, input);
+      navigate(`/movies/${movieId}`);
+      return;
     }
+
+    const addedMovie = await addMovie(input);
+    navigate(`/movies/${addedMovie.id}`);
   }
 
   return (
@@ -70,7 +64,7 @@ function MovieFormPage({ mode }: MovieFormPageProps) {
             initialMovie={movie}
             submitLabel={isEdit ? 'Save Changes' : 'Add Movie'}
             onSubmit={handleSubmit}
-            error={submissionError || error}
+            error={error}
           />
         </>
       )}

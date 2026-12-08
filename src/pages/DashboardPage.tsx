@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import MovieCard from '../components/MovieCard';
 import { useMovieStore } from '../stores/movieStore';
+import { useSeriesStore } from '../stores/seriesStore';
 import type { Movie } from '../types/movie';
 
 const movieFilters = [
@@ -41,12 +42,17 @@ function DashboardPage({
   const hasLoaded = useMovieStore((state) => state.hasLoaded);
   const error = useMovieStore((state) => state.error);
   const loadMovies = useMovieStore((state) => state.loadMovies);
+  const series = useSeriesStore((state) => state.series);
+  const seriesHasLoaded = useSeriesStore((state) => state.hasLoaded);
+  const seriesError = useSeriesStore((state) => state.error);
+  const loadSeries = useSeriesStore((state) => state.loadSeries);
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<MovieFilter>('All Movies');
 
   useEffect(() => {
     void loadMovies();
-  }, [loadMovies]);
+    void loadSeries();
+  }, [loadMovies, loadSeries]);
 
   const query = search.trim().toLocaleLowerCase();
   const visibleMovies = movies.filter((movie) => {
@@ -58,8 +64,11 @@ function DashboardPage({
 
   const stats = [
     ['Total Movies', movies.length],
-    ['Watched', movies.filter((movie) => movie.status === 'Watched').length],
-    ['Watchlist', movies.filter((movie) => movie.status === 'Watchlist').length],
+    ['Watched Movies', movies.filter((movie) => movie.status === 'Watched').length],
+    ['Movie Watchlist', movies.filter((movie) => movie.status === 'Watchlist').length],
+    ['Total Series', seriesHasLoaded ? series.length : '…'],
+    ['Watched Series', seriesHasLoaded ? series.filter((show) => show.status === 'Watched').length : '…'],
+    ['Series Watchlist', seriesHasLoaded ? series.filter((show) => show.status === 'Watchlist').length : '…'],
   ];
 
   return (
@@ -74,10 +83,10 @@ function DashboardPage({
             Welcome to <span>CineVault</span>
           </h2>
           <p className="dashboard-intro">
-            Your cinema, curated. Explore your Marvel Cinematic Universe collection.
+            Your cinema, curated. Keep track of your Marvel movies, series and episode progress.
           </p>
 
-          <div className="dashboard-stats" aria-label="Movie statistics">
+          <div className="dashboard-stats" aria-label="Movie and series collection statistics">
             {stats.map(([label, value]) => (
               <article className="stat-card" key={label}>
                 <span>{label}</span>
@@ -89,7 +98,14 @@ function DashboardPage({
           <div className="dashboard-actions">
             <Link to="/movies">Explore My Movies</Link>
             <Link to="/movies/new">Add a Movie</Link>
+            <Link to="/series/new">Add a Series</Link>
           </div>
+          {seriesError && (
+            <div className="series-page-message" role="status">
+              <p>Series statistics are unavailable: {seriesError}</p>
+              <button type="button" className="movie-filter" onClick={() => void loadSeries()}>Retry series data</button>
+            </div>
+          )}
         </>
       )}
 
@@ -153,7 +169,7 @@ function DashboardPage({
           </div>
         </div>
 
-        {!hasLoaded || isLoading ? (
+        {isLoading || (!hasLoaded && !error) ? (
           <p role="status">Loading your movies…</p>
         ) : error ? (
           <div className="movie-details-message" role="alert">
