@@ -1,5 +1,9 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import AppLayout from './layouts/AppLayout';
+import DashboardPage from './pages/DashboardPage';
+import MovieDetailsPage from './pages/MovieDetailsPage';
+import SeriesPage from './pages/SeriesPage';
+import SeriesDetailsPage from './pages/SeriesDetailsPage';
 
 type PlaceholderPageProps = {
   eyebrow: string;
@@ -21,27 +25,6 @@ function PlaceholderPage({
   );
 }
 
-function DashboardPage() {
-  return (
-    <section className="welcome" aria-labelledby="dashboard-title">
-      <div className="eyebrow">YOUR PERSONAL MOVIE SPACE</div>
-      <h2 id="dashboard-title">
-        Welcome to <span>CineVault</span>
-      </h2>
-      <p>Your next favourite film is waiting to be discovered.</p>
-      <section className="starter-card" aria-labelledby="starter-title">
-        <div className="starter-icon" aria-hidden="true">
-          ✦
-        </div>
-        <div>
-          <h3 id="starter-title">Your watchlist starts here</h3>
-          <p>We’ll build your movie collection together, one step at a time.</p>
-        </div>
-      </section>
-    </section>
-  );
-}
-
 function NotFoundPage() {
   return (
     <section className="welcome" aria-labelledby="not-found-title">
@@ -59,16 +42,7 @@ function App() {
       <Route element={<AppLayout />}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
-        <Route
-          path="movies"
-          element={
-            <PlaceholderPage
-              eyebrow="YOUR COLLECTION"
-              title="My Movies"
-              description="Your saved movies will appear here in a later development stage."
-            />
-          }
-        />
+        <Route path="movies" element={<DashboardPage collectionOnly />} />
         <Route
           path="movies/new"
           element={
@@ -79,6 +53,9 @@ function App() {
             />
           }
         />
+        <Route path="movies/:movieId" element={<MovieDetailsPage />} />
+        <Route path="series" element={<SeriesPage />} />
+        <Route path="series/:seriesId" element={<SeriesDetailsPage />} />
         <Route
           path="login"
           element={

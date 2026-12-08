@@ -323,6 +323,92 @@ a:focus-visible {
   line-height: 1.6;
 }
 
+.dashboard { padding: 42px 0 56px; }
+.dashboard > .eyebrow { margin: 0; }
+.dashboard h2 { margin: 12px 0; font: 700 clamp(38px, 6vw, 64px)/1.08 'Space Grotesk', sans-serif; letter-spacing: -.05em; }
+.dashboard h2 span { color: #b89aff; }
+.dashboard-intro { max-width: 620px; color: #aaa7b8; line-height: 1.6; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 32px 0 20px; }
+.stat-card { display: grid; gap: 8px; padding: 20px; border: 1px solid rgba(190,170,255,.16); border-radius: 16px; background: rgba(255,255,255,.045); color: #aaa7b8; }
+.stat-card strong { color: #f6f3ff; font: 700 30px 'Space Grotesk', sans-serif; }
+.dashboard-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.dashboard-actions a { padding: 12px 16px; border-radius: 11px; background: #8865dc; font-weight: 700; }
+.dashboard-actions a + a { background: #d8758e; }
+.recent-movies { margin-top: 42px; }
+.collection-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+.collection-heading .eyebrow { margin: 0; font-size: 10px; }
+.recent-movies h2, .recent-movies h3 { margin: 8px 0 0; font: 600 24px 'Space Grotesk', sans-serif; }
+.collection-count { margin: 0 0 2px; color: #aaa7b8; font-size: 13px; }
+.movie-controls { display: grid; gap: 10px; margin-bottom: 22px; }
+.movie-search-label { color: #c8c1d8; font-size: 13px; font-weight: 600; }
+.movie-search { width: min(100%, 440px); padding: 12px 14px; border: 1px solid rgba(190,170,255,.24); border-radius: 11px; outline: none; color: #f6f3ff; background: rgba(255,255,255,.05); }
+.movie-search::placeholder { color: #858094; }
+.movie-search:focus-visible, .movie-filter:focus-visible { outline: 2px solid #c8a9ff; outline-offset: 3px; }
+.movie-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.movie-filter { padding: 8px 12px; border: 1px solid rgba(190,170,255,.17); border-radius: 999px; color: #b9b4c7; background: rgba(255,255,255,.04); cursor: pointer; }
+.movie-filter:hover { color: #fff; border-color: rgba(190,170,255,.4); }
+.movie-filter.is-active { color: #e4d8ff; border-color: rgba(187,157,255,.42); background: rgba(142,100,255,.2); }
+.movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 16px; }
+.movie-card { min-width: 0; overflow: hidden; border: 1px solid rgba(190,170,255,.16); border-radius: 14px; background: rgba(255,255,255,.04); }
+.movie-poster { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: #252330; }
+.movie-poster-fallback { display: grid; width: 100%; aspect-ratio: 2 / 3; place-content: center; justify-items: center; gap: 10px; padding: 12px; color: #bba6ee; background: linear-gradient(145deg, #252033, #17151f); text-align: center; font-size: 12px; }
+.movie-card-copy { padding: 12px; }
+.movie-card h4 { margin: 0 0 8px; font-size: 14px; line-height: 1.35; }
+.movie-card p { margin: 4px 0; color: #aaa7b8; font-size: 12px; }
+.movie-card .movie-rating { color: #f0c66e; }
+.movie-card-link { display: block; height: 100%; color: inherit; }
+.movie-card-link:hover h4 { color: #d7c6ff; }
+.movie-details-page { padding: 34px 0 56px; }
+.movie-back-link { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px; color: #cbb7ff; font-size: 14px; font-weight: 600; }
+.movie-back-link:hover { color: #fff; }
+.movie-details-card { display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); align-items: start; gap: clamp(24px, 4vw, 48px); padding: clamp(18px, 3vw, 34px); border: 1px solid rgba(190,170,255,.17); border-radius: 20px; background: rgba(255,255,255,.045); }
+.movie-detail-poster { display: block; width: 100%; aspect-ratio: 2 / 3; border: 1px solid rgba(190,170,255,.15); border-radius: 14px; object-fit: cover; background: #252330; }
+.movie-detail-copy { min-width: 0; padding: 8px 0; }
+.movie-detail-copy > .eyebrow { margin: 0; font-size: 10px; }
+.movie-detail-copy h2 { margin: 10px 0; font: 700 clamp(30px, 4vw, 48px)/1.1 'Space Grotesk', sans-serif; letter-spacing: -.04em; }
+.movie-detail-subtitle { margin: 0; color: #aaa7b8; font-size: 16px; }
+.movie-detail-metadata { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 28px 0; padding: 18px 0; border-top: 1px solid rgba(190,170,255,.14); border-bottom: 1px solid rgba(190,170,255,.14); }
+.movie-detail-metadata dt { margin-bottom: 7px; color: #8e899f; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.movie-detail-metadata dd { margin: 0; color: #f1edfa; font-size: 14px; }
+.movie-status { display: inline-flex; padding: 5px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.movie-status-watched { color: #9ae6d0; background: rgba(75,190,157,.13); }
+.movie-status-watchlist { color: #f1cd7a; background: rgba(241,190,79,.13); }
+.movie-detail-description h3 { margin: 0 0 8px; font: 600 18px 'Space Grotesk', sans-serif; }
+.movie-detail-description p, .movie-details-message p { max-width: 680px; margin: 0; color: #aaa7b8; line-height: 1.7; }
+.movie-details-message { padding: 56px 0; }
+.movie-details-message .eyebrow { margin: 0 0 10px; }
+.movie-details-message h2 { margin: 0 0 10px; font: 700 clamp(32px, 5vw, 52px)/1.1 'Space Grotesk', sans-serif; }
+.series-page { padding: 42px 0 56px; }
+.series-page > .eyebrow { margin: 0; }
+.series-page h2 { margin: 10px 0; font: 700 clamp(36px, 5vw, 52px)/1.1 'Space Grotesk', sans-serif; letter-spacing: -.045em; }
+.series-intro { max-width: 680px; margin: 0 0 28px; color: #aaa7b8; line-height: 1.65; }
+.series-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.series-card { min-width: 0; overflow: hidden; border: 1px solid rgba(190,170,255,.16); border-radius: 14px; background: rgba(255,255,255,.04); }
+.series-poster { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: #252330; }
+.series-card-copy { padding: 12px; }
+.series-card h3 { margin: 0 0 8px; font: 600 15px/1.35 'Space Grotesk', sans-serif; }
+.series-card p { margin: 4px 0; color: #aaa7b8; font-size: 12px; }
+.series-card-link { display: block; height: 100%; color: inherit; }
+.series-card-link:hover h3 { color: #d7c6ff; }
+.series-details-card { display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); align-items: start; gap: clamp(24px, 4vw, 48px); padding: clamp(18px, 3vw, 34px); border: 1px solid rgba(190,170,255,.17); border-radius: 20px; background: rgba(255,255,255,.045); }
+.series-detail-poster { display: block; width: 100%; aspect-ratio: 2 / 3; border: 1px solid rgba(190,170,255,.15); border-radius: 14px; object-fit: cover; background: #252330; }
+.series-detail-copy { min-width: 0; padding: 8px 0; }
+.series-detail-copy > .eyebrow { margin: 0; font-size: 10px; }
+.series-detail-copy h2 { margin: 10px 0; font: 700 clamp(30px, 4vw, 48px)/1.1 'Space Grotesk', sans-serif; letter-spacing: -.04em; }
+.series-detail-description { margin: 24px 0; color: #aaa7b8; line-height: 1.7; }
+.series-seasons { display: grid; gap: 10px; margin-top: 26px; }
+.series-seasons h3 { margin: 0 0 4px; font: 600 18px 'Space Grotesk', sans-serif; }
+.series-season-row { display: flex; align-items: center; gap: 14px; padding: 10px; border: 1px solid rgba(190,170,255,.14); border-radius: 12px; background: rgba(255,255,255,.035); }
+.series-season-poster { display: block; width: 64px; flex: 0 0 64px; aspect-ratio: 2 / 3; border-radius: 7px; object-fit: cover; background: #252330; }
+.series-season-copy { display: grid; justify-items: start; gap: 8px; }
+.series-season-row p { margin: 0; color: #aaa7b8; font-size: 13px; }
+.series-status { display: inline-flex; width: fit-content; padding: 5px 9px; border-radius: 999px; color: #9ae6d0; background: rgba(75,190,157,.13); font-size: 12px; font-weight: 700; }
+.series-status-watchlist { color: #f1cd7a; background: rgba(241,190,79,.13); }
+.series-page-message { padding: 36px 0; color: #aaa7b8; }
+@media (max-width: 900px) { .movie-grid { grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); } }
+@media (max-width: 760px) { .dashboard-stats { gap: 8px; } .stat-card { padding: 12px; font-size: 12px; } .stat-card strong { font-size: 24px; } .movie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .collection-heading { align-items: start; flex-direction: column; gap: 8px; } }
+@media (max-width: 680px) { .movie-details-card { grid-template-columns: minmax(0, 1fr); } .movie-detail-poster { width: min(100%, 300px); justify-self: center; } .movie-detail-metadata { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 @media (max-width: 760px) {
   .sidebar {
     display: none;
@@ -402,8 +488,8 @@ a:focus-visible {
     z-index: 3;
     inset: auto 0 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: 9px 14px max(9px, env(safe-area-inset-bottom));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 9px 8px max(9px, env(safe-area-inset-bottom));
     border-top: 1px solid rgba(190, 170, 255, 0.15);
     background: rgba(17, 16, 27, 0.92);
     backdrop-filter: blur(20px);
@@ -426,4 +512,13 @@ a:focus-visible {
     color: #d4c2ff;
     background: rgba(160, 119, 255, 0.11);
   }
+}
+
+@media (max-width: 760px) {
+  .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+
+@media (max-width: 680px) {
+  .series-details-card { grid-template-columns: minmax(0, 1fr); }
+  .series-detail-poster { width: min(100%, 300px); justify-self: center; }
 }

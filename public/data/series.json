@@ -1,0 +1,109 @@
+[
+  {
+    "id": "loki",
+    "title": "Loki",
+    "releaseYear": 2021,
+    "description": "After escaping with the Tesseract, Loki is brought before the Time Variance Authority and pulled into a journey across branching timelines.",
+    "poster": "https://cdn.marvel.com/content/2x/online_9.webp",
+    "numberOfSeasons": 2,
+    "status": "Watched",
+    "seasons": [
+      {
+        "seasonNumber": 1,
+        "releaseYear": 2021,
+        "status": "Watched",
+        "poster": "https://cdn.marvel.com/content/2x/online_9.webp"
+      },
+      {
+        "seasonNumber": 2,
+        "releaseYear": 2023,
+        "status": "Watched",
+        "poster": "https://lumiere-a.akamaihd.net/v1/images/en_loki-s2_poster_4993f17f.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "wandavision",
+    "title": "WandaVision",
+    "releaseYear": 2021,
+    "description": "Wanda Maximoff and Vision live an idealized suburban life that shifts through television eras as strange clues reveal a deeper reality.",
+    "poster": "https://lumiere-a.akamaihd.net/v1/images/br_digital_payoff_keyart_v3_lg_44751099.jpeg?region=0%2C0%2C1688%2C2500",
+    "numberOfSeasons": 1,
+    "status": "Watched",
+    "seasons": [
+      { "seasonNumber": 1, "releaseYear": 2021, "status": "Watched" }
+    ]
+  },
+  {
+    "id": "the-falcon-and-the-winter-soldier",
+    "title": "The Falcon and the Winter Soldier",
+    "releaseYear": 2021,
+    "description": "Sam Wilson and Bucky Barnes team up after the events of Avengers: Endgame as they confront a new threat and the legacy of Captain America.",
+    "poster": "https://cdn.moviepilot.de/files/c4f6d9005e7d6a1bc2168b2b78453bfc6f63f4ccfc78d13fe72d610756e0/copyright/FWS_Digital_Payoff_KeyArt_v1b_Lg.jpg",
+    "numberOfSeasons": 1,
+    "status": "Watched",
+    "seasons": [
+      { "seasonNumber": 1, "releaseYear": 2021, "status": "Watched" }
+    ]
+  },
+  {
+    "id": "hawkeye",
+    "title": "Hawkeye",
+    "releaseYear": 2021,
+    "description": "Clint Barton joins forces with young archer Kate Bishop in New York during the holiday season, while threats from his past catch up with him.",
+    "poster": "https://cdn.marvel.com/content/2x/anchor_digital_keyart_ornament_v2_lg.webp",
+    "numberOfSeasons": 1,
+    "status": "Watched",
+    "seasons": [
+      { "seasonNumber": 1, "releaseYear": 2021, "status": "Watched" }
+    ]
+  },
+  {
+    "id": "moon-knight",
+    "title": "Moon Knight",
+    "releaseYear": 2022,
+    "description": "Steven Grant discovers that he shares a body with mercenary Marc Spector, drawing them into a dangerous mystery tied to Egyptian gods.",
+    "poster": "https://sportshub.cbsistatic.com/i/2022/03/10/186fea54-5424-41c5-9c2b-63b34433f65c/marvel-moon-knight-tv-series-posters-mr-knight.jpg?auto=webp&crop=0.664%3A1%2Csmart&height=1200&width=797",
+    "numberOfSeasons": 1,
+    "status": "Watched",
+    "seasons": [
+      { "seasonNumber": 1, "releaseYear": 2022, "status": "Watched" }
+    ]
+  },
+  {
+    "id": "ms-marvel",
+    "title": "Ms. Marvel",
+    "releaseYear": 2022,
+    "description": "Kamala Khan, a creative teenager and devoted superhero fan, discovers extraordinary powers and steps into her own heroic story.",
+    "poster": "https://cdn.marvel.com/content/2x/ms_marvel_0.webp",
+    "numberOfSeasons": 1,
+    "status": "Watched",
+    "seasons": [
+      { "seasonNumber": 1, "releaseYear": 2022, "status": "Watched" }
+    ]
+  },
+  {
+    "id": "secret-invasion",
+    "title": "Secret Invasion",
+    "releaseYear": 2023,
+    "description": "Nick Fury returns to Earth to stop a covert Skrull faction from infiltrating the planet and destabilizing the world.",
+    "poster": "https://media.thepopverse.com/media/si2_dkpelnv-dxqkv4r4wepe3ios2ocp3ute5y.jpg",
+    "numberOfSeasons": 1,
+    "status": "Watched",
+    "seasons": [
+      { "seasonNumber": 1, "releaseYear": 2023, "status": "Watched" }
+    ]
+  },
+  {
+    "id": "agatha-all-along",
+    "title": "Agatha All Along",
+    "releaseYear": 2024,
+    "description": "After losing her powers, Agatha Harkness gathers a coven and sets out along the Witches' Road in search of a way to regain them.",
+    "poster": "https://resizing.flixster.com/8TJZxlB9tAI7LBP7Il5GhoBonPQ%3D/ems.cHJkLWVtcy1hc3NldHMvdHZzZXJpZXMvOTBmNzU3NjQtZTdhYS00OTY0LWI5ZmQtMjI2OGM1NGYyY2IwLmpwZw%3D%3D",
+    "numberOfSeasons": 1,
+    "status": "Watched",
+    "seasons": [
+      { "seasonNumber": 1, "releaseYear": 2024, "status": "Watched" }
+    ]
+  }
+]

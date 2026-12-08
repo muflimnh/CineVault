@@ -6,7 +6,7 @@ export interface Movie {
   director: string;
   description: string;
   poster: string;
-  rating: number;
+  rating: number | null;
   status: 'Watchlist' | 'Watched';
   dateAdded: string;
 }

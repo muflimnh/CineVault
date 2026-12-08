@@ -3,6 +3,7 @@ import {
   Clapperboard,
   Film,
   LayoutDashboard,
+  Tv,
   UserRound,
 } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
@@ -10,6 +11,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 const navigationItems = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
   { label: 'My Movies', to: '/movies', icon: Film },
+  { label: 'Marvel Series', to: '/series', icon: Tv },
   { label: 'Add Movie', to: '/movies/new', icon: CirclePlus },
 ];
 
