@@ -1,45 +1,49 @@
-import type { ReactNode } from 'react';
 import {
+  CirclePlus,
   Clapperboard,
   Film,
   LayoutDashboard,
   UserRound,
 } from 'lucide-react';
-
-type AppLayoutProps = {
-  children: ReactNode;
-};
+import { NavLink, Outlet } from 'react-router-dom';
 
 const navigationItems = [
-  { label: 'Dashboard', href: '#dashboard', icon: LayoutDashboard },
-  { label: 'Movies', href: '#movies', icon: Film },
+  { label: 'Dashboard', to: '/', icon: LayoutDashboard },
+  { label: 'My Movies', to: '/movies', icon: Film },
+  { label: 'Add Movie', to: '/movies/new', icon: CirclePlus },
 ];
 
-function AppLayout({ children }: AppLayoutProps) {
+function AppLayout() {
   return (
     <div className="app-shell">
-      <aside className="sidebar" aria-label="Main sidebar">
-        <a className="brand" href="#dashboard" aria-label="CineVault home">
+      <aside className="sidebar">
+        <NavLink
+          className="brand"
+          to="/"
+          aria-label="CineVault dashboard"
+        >
           <span className="brand-mark" aria-hidden="true">
             <Clapperboard size={21} strokeWidth={2.2} />
           </span>
           <span className="brand-name">
             Cine<span>Vault</span>
           </span>
-        </a>
+        </NavLink>
 
         <div className="sidebar-section-label">Workspace</div>
         <nav className="primary-navigation" aria-label="Primary navigation">
-          {navigationItems.map(({ label, href, icon: Icon }, index) => (
-            <a
-              className={`navigation-link${index === 0 ? ' is-active' : ''}`}
-              href={href}
+          {navigationItems.map(({ label, to, icon: Icon }) => (
+            <NavLink
+              className={({ isActive }) =>
+                `navigation-link${isActive ? ' is-active' : ''}`
+              }
+              end
+              to={to}
               key={label}
-              aria-current={index === 0 ? 'page' : undefined}
             >
               <Icon size={19} aria-hidden="true" />
               <span>{label}</span>
-            </a>
+            </NavLink>
           ))}
         </nav>
 
@@ -57,36 +61,44 @@ function AppLayout({ children }: AppLayoutProps) {
 
       <div className="app-workspace">
         <header className="app-header">
-          <div className="mobile-brand" aria-label="CineVault">
+          <NavLink
+            className="mobile-brand"
+            to="/"
+            aria-label="CineVault dashboard"
+          >
             <span className="brand-mark" aria-hidden="true">
               <Clapperboard size={19} strokeWidth={2.2} />
             </span>
             <span className="brand-name">
               Cine<span>Vault</span>
             </span>
-          </div>
+          </NavLink>
           <div className="header-copy">
             <span className="header-eyebrow">YOUR PERSONAL MOVIE SPACE</span>
             <h1 className="header-title">Your cinema, curated.</h1>
           </div>
-          <div className="header-avatar" aria-label="Signed in as Movie Lover">
+          <span className="header-avatar" aria-label="Movie Lover profile">
             <UserRound size={18} aria-hidden="true" />
-          </div>
+          </span>
         </header>
 
-        <main className="app-main">{children}</main>
+        <main className="app-main">
+          <Outlet />
+        </main>
 
         <nav className="mobile-navigation" aria-label="Mobile navigation">
-          {navigationItems.map(({ label, href, icon: Icon }, index) => (
-            <a
-              className={`mobile-navigation-link${index === 0 ? ' is-active' : ''}`}
-              href={href}
+          {navigationItems.map(({ label, to, icon: Icon }) => (
+            <NavLink
+              className={({ isActive }) =>
+                `mobile-navigation-link${isActive ? ' is-active' : ''}`
+              }
+              end
+              to={to}
               key={label}
-              aria-current={index === 0 ? 'page' : undefined}
             >
               <Icon size={20} aria-hidden="true" />
               <span>{label}</span>
-            </a>
+            </NavLink>
           ))}
         </nav>
       </div>
