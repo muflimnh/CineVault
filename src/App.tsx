@@ -4,6 +4,7 @@ import DashboardPage from './pages/DashboardPage';
 import MovieDetailsPage from './pages/MovieDetailsPage';
 import SeriesPage from './pages/SeriesPage';
 import SeriesDetailsPage from './pages/SeriesDetailsPage';
+import MovieFormPage from './pages/MovieFormPage';
 
 type PlaceholderPageProps = {
   eyebrow: string;
@@ -43,16 +44,10 @@ function App() {
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="movies" element={<DashboardPage collectionOnly />} />
-        <Route
-          path="movies/new"
-          element={
-            <PlaceholderPage
-              eyebrow="ADD TO YOUR VAULT"
-              title="Add a Movie"
-              description="The movie entry form will be added in a later development stage."
-            />
-          }
-        />
+        <Route path="movies/watchlist" element={<DashboardPage collectionOnly statusFilter="Watchlist" />} />
+        <Route path="movies/watched" element={<DashboardPage collectionOnly statusFilter="Watched" />} />
+        <Route path="movies/new" element={<MovieFormPage mode="add" />} />
+        <Route path="movies/:movieId/edit" element={<MovieFormPage mode="edit" />} />
         <Route path="movies/:movieId" element={<MovieDetailsPage />} />
         <Route path="series" element={<SeriesPage />} />
         <Route path="series/:seriesId" element={<SeriesDetailsPage />} />

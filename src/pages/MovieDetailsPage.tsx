@@ -1,39 +1,45 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import MoviePoster from '../components/MoviePoster';
-import type { Movie } from '../types/movie';
+import { useMovieStore } from '../stores/movieStore';
 
 function MovieDetailsPage() {
   const { movieId } = useParams<{ movieId: string }>();
-  const [movies, setMovies] = useState<Movie[] | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const navigate = useNavigate();
+  const movies = useMovieStore((state) => state.movies);
+  const isLoading = useMovieStore((state) => state.isLoading);
+  const hasLoaded = useMovieStore((state) => state.hasLoaded);
+  const error = useMovieStore((state) => state.error);
+  const loadMovies = useMovieStore((state) => state.loadMovies);
+  const toggleMovieStatus = useMovieStore((state) => state.toggleMovieStatus);
+  const deleteMovie = useMovieStore((state) => state.deleteMovie);
+  const [actionError, setActionError] = useState('');
 
   useEffect(() => {
-    const controller = new AbortController();
-    setMovies(null);
-    setLoading(true);
-    setError('');
+    void loadMovies();
+  }, [loadMovies]);
 
-    fetch('./data/movies.json', { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error('Could not load the movie collection.');
-        return response.json() as Promise<Movie[]>;
-      })
-      .then(setMovies)
-      .catch((reason: unknown) => {
-        if (reason instanceof Error && reason.name !== 'AbortError') {
-          setError(reason.message);
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
+  const movie = movies.find((item) => item.id === movieId);
 
-    return () => controller.abort();
-  }, [movieId]);
+  function handleDelete() {
+    if (!movieId || !window.confirm(`Delete “${movie?.title ?? 'this movie'}” from your collection?`)) return;
+    try {
+      deleteMovie(movieId);
+      navigate('/movies');
+    } catch (reason: unknown) {
+      setActionError(reason instanceof Error ? reason.message : 'Could not delete the movie.');
+    }
+  }
 
-  const movie = movies?.find((item) => item.id === movieId);
+  function handleStatusToggle() {
+    if (!movieId) return;
+    try {
+      toggleMovieStatus(movieId);
+      setActionError('');
+    } catch (reason: unknown) {
+      setActionError(reason instanceof Error ? reason.message : 'Could not update movie status.');
+    }
+  }
 
   return (
     <section className="movie-details-page" aria-labelledby="movie-details-heading">
@@ -41,7 +47,7 @@ function MovieDetailsPage() {
         <span aria-hidden="true">←</span> Back to Movies
       </Link>
 
-      {loading ? (
+      {isLoading || (!hasLoaded && !error) ? (
         <p className="movie-details-message" role="status">
           Loading movie details…
         </p>
@@ -49,6 +55,7 @@ function MovieDetailsPage() {
         <div className="movie-details-message" role="alert">
           <h2 id="movie-details-heading">Movie details unavailable</h2>
           <p>{error}</p>
+          <button type="button" className="movie-filter" onClick={() => void loadMovies()}>Try again</button>
         </div>
       ) : !movie ? (
         <div className="movie-details-message" role="status">
@@ -92,6 +99,16 @@ function MovieDetailsPage() {
                 </dd>
               </div>
             </dl>
+            <div className="movie-detail-actions" aria-label={`${movie.title} actions`}>
+              <button type="button" onClick={handleStatusToggle}>
+                Mark {movie.status === 'Watched' ? 'Watchlist' : 'Watched'}
+              </button>
+              <Link to={`/movies/${movie.id}/edit`}>Edit movie</Link>
+              <button className="movie-delete-button" type="button" onClick={handleDelete}>
+                Delete movie
+              </button>
+            </div>
+            {actionError && <p className="form-error" role="alert">{actionError}</p>}
             <div className="movie-detail-description">
               <h3>Synopsis</h3>
               <p>{movie.description}</p>

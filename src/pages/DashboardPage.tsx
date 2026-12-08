@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import MoviePoster from '../components/MoviePoster';
+import MovieCard from '../components/MovieCard';
+import { useMovieStore } from '../stores/movieStore';
 import type { Movie } from '../types/movie';
 
 const movieFilters = [
@@ -28,37 +29,32 @@ function matchesFilter(movie: Movie, filter: MovieFilter): boolean {
   return movie.title.includes(filter);
 }
 
-function DashboardPage({ collectionOnly = false }: { collectionOnly?: boolean }) {
-  const [movies, setMovies] = useState<Movie[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+function DashboardPage({
+  collectionOnly = false,
+  statusFilter = 'All',
+}: {
+  collectionOnly?: boolean;
+  statusFilter?: Movie['status'] | 'All';
+}) {
+  const movies = useMovieStore((state) => state.movies);
+  const isLoading = useMovieStore((state) => state.isLoading);
+  const hasLoaded = useMovieStore((state) => state.hasLoaded);
+  const error = useMovieStore((state) => state.error);
+  const loadMovies = useMovieStore((state) => state.loadMovies);
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<MovieFilter>('All Movies');
 
   useEffect(() => {
-    const controller = new AbortController();
-
-    fetch('./data/movies.json', { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error('Could not load your movies.');
-        return response.json() as Promise<Movie[]>;
-      })
-      .then(setMovies)
-      .catch((reason: unknown) => {
-        if (reason instanceof Error && reason.name !== 'AbortError') {
-          setError(reason.message);
-        }
-      })
-      .finally(() => setLoading(false));
-
-    return () => controller.abort();
-  }, []);
+    void loadMovies();
+  }, [loadMovies]);
 
   const query = search.trim().toLocaleLowerCase();
-  const visibleMovies = movies.filter((movie) =>
-    movie.title.toLocaleLowerCase().includes(query) &&
-    matchesFilter(movie, activeFilter),
-  );
+  const visibleMovies = movies.filter((movie) => {
+    const matchesStatus = statusFilter === 'All' || movie.status === statusFilter;
+    return matchesStatus &&
+      movie.title.toLocaleLowerCase().includes(query) &&
+      matchesFilter(movie, activeFilter);
+  });
 
   const stats = [
     ['Total Movies', movies.length],
@@ -114,12 +110,20 @@ function DashboardPage({ collectionOnly = false }: { collectionOnly?: boolean })
               </h3>
             )}
           </div>
-          {!loading && !error && (
+          {!isLoading && !error && (
             <p className="collection-count" aria-live="polite">
               Showing {visibleMovies.length} of {movies.length} movies
             </p>
           )}
         </div>
+
+        {collectionOnly && (
+          <nav className="movie-status-tabs" aria-label="Movie status views">
+            <Link to="/movies" aria-current={statusFilter === 'All' ? 'page' : undefined}>All Movies</Link>
+            <Link to="/movies/watchlist" aria-current={statusFilter === 'Watchlist' ? 'page' : undefined}>Watchlist</Link>
+            <Link to="/movies/watched" aria-current={statusFilter === 'Watched' ? 'page' : undefined}>Watched</Link>
+          </nav>
+        )}
 
         <div className="movie-controls">
           <label className="movie-search-label" htmlFor="movie-search">
@@ -149,40 +153,24 @@ function DashboardPage({ collectionOnly = false }: { collectionOnly?: boolean })
           </div>
         </div>
 
-        {loading ? (
+        {!hasLoaded || isLoading ? (
           <p role="status">Loading your movies…</p>
         ) : error ? (
-          <p role="alert">{error}</p>
+          <div className="movie-details-message" role="alert">
+            <p>{error}</p>
+            <button type="button" className="movie-filter" onClick={() => void loadMovies()}>Try again</button>
+          </div>
         ) : movies.length === 0 ? (
           <p>Your vault is empty. Add a movie to get started.</p>
         ) : visibleMovies.length === 0 ? (
-          <p role="status">No movies match your search and filter.</p>
+          <div className="movie-details-message" role="status">
+            <p>{statusFilter === 'All' ? 'No movies match your search and filter.' : `Your ${statusFilter.toLowerCase()} is empty.`}</p>
+            <Link className="movie-empty-action" to="/movies/new">Add a Movie</Link>
+          </div>
         ) : (
           <div className="movie-grid" aria-label="Movies">
             {visibleMovies.map((movie) => (
-              <article className="movie-card" key={movie.id}>
-                <Link
-                  className="movie-card-link"
-                  to={`/movies/${movie.id}`}
-                  aria-label={`View details for ${movie.title}`}
-                >
-                  <MoviePoster poster={movie.poster} title={movie.title} />
-                  <div className="movie-card-copy">
-                    <h4>{movie.title}</h4>
-                    <p>{movie.year} · {movie.genre}</p>
-                    <p
-                      className="movie-rating"
-                      aria-label={movie.rating === null
-                        ? 'Not rated'
-                        : `Rating ${movie.rating} out of 10`}
-                    >
-                      {movie.rating === null
-                        ? 'Not rated'
-                        : `★ ${movie.rating.toFixed(1)}`}
-                    </p>
-                  </div>
-                </Link>
-              </article>
+              <MovieCard key={movie.id} movie={movie} />
             ))}
           </div>
         )}

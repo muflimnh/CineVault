@@ -138,7 +138,7 @@
     "genre": "Action",
     "director": "Peyton Reed",
     "description": "Thief Scott Lang must master a shrinking suit and help Hank Pym protect a powerful technology.",
-    "poster": "https://blogs-images.forbes.com/scottmendelson/files/2015/07/BF_Payoff_1-Sht_v8_Lg-1309x1940.jpg",
+    "poster": "./images/movies/ant-man-2015.jpg",
     "rating": null,
     "status": "Watched",
     "dateAdded": "2026-12-08"
