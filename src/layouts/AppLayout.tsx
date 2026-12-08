@@ -8,7 +8,7 @@ import {
 import { NavLink, Outlet } from 'react-router-dom';
 
 const navigationItems = [
-  { label: 'Dashboard', to: '/', icon: LayoutDashboard },
+  { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
   { label: 'My Movies', to: '/movies', icon: Film },
   { label: 'Add Movie', to: '/movies/new', icon: CirclePlus },
 ];
@@ -17,7 +17,7 @@ type NavigationVariant = 'sidebar' | 'mobile';
 
 function Brand({ className }: { className: 'brand' | 'mobile-brand' }) {
   return (
-    <NavLink className={className} to="/" aria-label="CineVault home">
+    <NavLink className={className} to="/dashboard" aria-label="CineVault home">
       <span className="brand-mark" aria-hidden="true">
         <Clapperboard
           size={className === 'brand' ? 21 : 19}
