@@ -38,7 +38,7 @@ function MovieCard({ movie }: { movie: Movie }) {
   }
 
   return (
-    <article className="movie-card">
+    <article className="movie-card" role="listitem">
       <Link
         className="movie-card-poster-link"
         to={`/movies/${movie.id}`}
@@ -49,16 +49,13 @@ function MovieCard({ movie }: { movie: Movie }) {
       <div className="movie-card-copy">
         <h3><Link to={`/movies/${movie.id}`}>{movie.title}</Link></h3>
         <p>{movie.year} · {movie.genre}</p>
-        <p
-          className="movie-rating"
-          aria-label={movie.rating === null ? 'Not rated' : `Rating ${movie.rating} out of 10`}
-        >
-          {movie.rating === null ? 'Not rated' : `★ ${movie.rating.toFixed(1)}`}
+        <p className="movie-rating">
+          {movie.rating === null ? 'Not rated' : <><span aria-hidden="true">★ </span>{movie.rating.toFixed(1)}<span className="sr-only"> out of 10</span></>}
         </p>
         <span className={`movie-status movie-status-${movie.status.toLowerCase()}`}>
           {movie.status}
         </span>
-        <div className="movie-card-actions" aria-label={`${movie.title} actions`}>
+        <div className="movie-card-actions" role="group" aria-label={`${movie.title} actions`}>
           <button type="button" disabled={isSaving} onClick={() => void handleStatusToggle()}>
             Mark {movie.status === 'Watched' ? 'Watchlist' : 'Watched'}
           </button>

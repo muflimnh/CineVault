@@ -83,7 +83,7 @@ function SeriesPage() {
       ) : (
         <>
           <p className="collection-count" aria-live="polite">Showing {visibleSeries.length} of {series.length} series</p>
-          <div className="series-grid" aria-label="Marvel series collection">
+          <div className="series-grid" role="list" aria-label="Marvel series collection">
             {visibleSeries.map((show) => <SeriesCard key={show.id} show={show} />)}
           </div>
         </>

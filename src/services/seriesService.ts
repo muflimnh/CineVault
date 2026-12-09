@@ -54,23 +54,36 @@ function isSeriesList(value: unknown): value is TVSeries[] {
 }
 
 function readSavedSeries(): TVSeries[] | null {
+  let saved: string | null;
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === null) return null;
-    const parsed: unknown = JSON.parse(saved);
-    return isSeriesList(parsed) ? parsed : null;
+    saved = window.localStorage.getItem(STORAGE_KEY);
   } catch {
-    return null;
+    throw new Error('CineVault could not read saved series data from this browser. Check your browser storage settings and try again.');
   }
+
+  if (saved === null) return null;
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(saved);
+  } catch {
+    throw new Error('Saved series data is invalid or corrupted. Restore valid data or clear CineVault’s saved series data to continue.');
+  }
+
+  if (!isSeriesList(parsed)) {
+    throw new Error('Saved series data is invalid or corrupted. Restore valid data or clear CineVault’s saved series data to continue.');
+  }
+
+  return parsed;
 }
 
 function saveSeries(series: TVSeries[]): void {
-  cachedSeries = series;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(series));
   } catch {
-    // Browser storage is optional for this demo; keep the current session usable.
+    throw new Error('CineVault could not save your series changes in this browser. Check available storage and browser settings, then try again.');
   }
+  cachedSeries = series;
 }
 
 function createId(title: string): string {
@@ -152,9 +165,19 @@ export const seriesService = {
       return cachedSeries;
     }
 
-    const response = await fetch('./data/series.json');
+    let response: Response;
+    try {
+      response = await fetch('./data/series.json');
+    } catch {
+      throw new Error('Could not connect to the series dataset. Check your connection and try again.');
+    }
     if (!response.ok) throw new Error('Could not load the Marvel series collection.');
-    const data: unknown = await response.json();
+    let data: unknown;
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error('The series dataset could not be read. Check that series.json contains valid JSON.');
+    }
     if (!isSeriesList(data)) throw new Error('The series dataset has an unexpected format.');
     const normalized = data.map(normalizeSeries);
     saveSeries(normalized);

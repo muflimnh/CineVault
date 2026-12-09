@@ -86,7 +86,7 @@ function DashboardPage({
             Your cinema, curated. Keep track of your Marvel movies, series and episode progress.
           </p>
 
-          <div className="dashboard-stats" aria-label="Movie and series collection statistics">
+          <div className="dashboard-stats" role="group" aria-label="Movie and series collection statistics">
             {stats.map(([label, value]) => (
               <article className="stat-card" key={label}>
                 <span>{label}</span>
@@ -184,7 +184,7 @@ function DashboardPage({
             <Link className="movie-empty-action" to="/movies/new">Add a Movie</Link>
           </div>
         ) : (
-          <div className="movie-grid" aria-label="Movies">
+          <div className="movie-grid" role="list" aria-label="Movies">
             {visibleMovies.map((movie) => (
               <MovieCard key={movie.id} movie={movie} />
             ))}

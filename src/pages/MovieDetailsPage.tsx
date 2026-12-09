@@ -107,7 +107,7 @@ function MovieDetailsPage() {
                 </dd>
               </div>
             </dl>
-            <div className="movie-detail-actions" aria-label={`${movie.title} actions`}>
+            <div className="movie-detail-actions" role="group" aria-label={`${movie.title} actions`}>
               <button type="button" disabled={isSaving} onClick={() => void handleStatusToggle()}>
                 Mark {movie.status === 'Watched' ? 'Watchlist' : 'Watched'}
               </button>

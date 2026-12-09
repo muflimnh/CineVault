@@ -32,7 +32,7 @@ function SeriesCard({ show }: { show: TVSeries }) {
   }
 
   return (
-    <article className="series-card">
+    <article className="series-card" role="listitem">
       <Link className="series-card-link" to={`/series/${show.id}`} aria-label={`View details for ${show.title}`}>
         <MoviePoster className="series-poster" poster={show.poster} title={show.title} />
       </Link>
@@ -43,7 +43,7 @@ function SeriesCard({ show }: { show: TVSeries }) {
         <span className={`series-status${show.status === 'Watchlist' ? ' series-status-watchlist' : ''}`}>
           {show.status}
         </span>
-        <div className="series-card-actions" aria-label={`${show.title} actions`}>
+        <div className="series-card-actions" role="group" aria-label={`${show.title} actions`}>
           <button type="button" onClick={() => void handleStatusToggle()}>
             Mark {show.status === 'Watched' ? 'Watchlist' : 'Watched'}
           </button>

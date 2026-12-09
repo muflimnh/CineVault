@@ -124,7 +124,7 @@ function SeriesDetailsPage() {
               )}
             </section>
 
-            <div className="series-detail-actions">
+            <div className="series-detail-actions" role="group" aria-label={`${show.title} actions`}>
               <button type="button" disabled={saving} onClick={() => void handleStatusToggle()}>
                 Mark all {show.status === 'Watched' ? 'Watchlist' : 'Watched'}
               </button>
