@@ -505,7 +505,8 @@ button:focus-visible {
   opacity: .75;
   transform: rotate(-3deg) scale(1.05);
 }
-.auth-poster-column { min-width: 0; overflow: hidden; }
+.auth-poster-column { position: relative; z-index: 0; min-width: 0; overflow: visible; }
+.auth-poster-column:hover { z-index: 2; }
 .auth-poster-column:nth-child(even) { padding-top: 8vh; }
 .auth-poster-track { display: flex; flex-direction: column; will-change: transform; }
 .auth-poster-column-up .auth-poster-track { animation: auth-poster-scroll-up 62s linear infinite; }
@@ -513,6 +514,8 @@ button:focus-visible {
 .auth-poster-column:nth-child(3n) .auth-poster-track { animation-duration: 76s; }
 .auth-poster-group { display: grid; flex: 0 0 auto; gap: clamp(10px, 1.5vw, 24px); padding-bottom: clamp(10px, 1.5vw, 24px); }
 .auth-background-poster {
+  position: relative;
+  z-index: 0;
   display: block;
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -521,6 +524,15 @@ button:focus-visible {
   object-fit: cover;
   background: #211c30;
   box-shadow: 0 10px 35px rgba(0,0,0,.3);
+  transition: transform 300ms ease, filter 300ms ease, box-shadow 300ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .auth-background-poster:hover {
+    z-index: 2;
+    transform: scale(1.08);
+    filter: brightness(1.12) contrast(1.06);
+    box-shadow: 0 0 0 1px rgba(204,159,255,.65), 0 0 24px rgba(164,93,255,.55), 0 0 42px rgba(232,105,177,.28);
+  }
 }
 .auth-page-login .auth-card {
   position: relative;
@@ -837,4 +849,34 @@ button:focus-visible {
 @media (max-width: 560px) {
   .movie-form-grid { grid-template-columns: minmax(0, 1fr); }
   .movie-form-wide { grid-column: auto; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .movie-card:hover,
+  .series-card:hover {
+    position: relative;
+    z-index: 2;
+    overflow: visible;
+  }
+
+  .movie-poster,
+  .movie-detail-poster,
+  .series-poster,
+  .series-detail-poster,
+  .series-season-poster {
+    position: relative;
+    z-index: 0;
+    transition: transform 300ms ease, filter 300ms ease, box-shadow 300ms ease;
+  }
+
+  .movie-poster:hover,
+  .movie-detail-poster:hover,
+  .series-poster:hover,
+  .series-detail-poster:hover,
+  .series-season-poster:hover {
+    z-index: 2;
+    transform: scale(1.06);
+    filter: brightness(1.12) contrast(1.06);
+    box-shadow: 0 0 0 1px rgba(204,159,255,.65), 0 0 24px rgba(164,93,255,.5), 0 0 42px rgba(232,105,177,.24);
+  }
 }
