@@ -1,12 +1,25 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Clapperboard } from 'lucide-react';
+import { movieService } from '../services/movieService';
 import { useAuthStore, type DemoUser } from '../stores/authStore';
+import type { Movie } from '../types/movie';
 
 type AuthPageProps = { mode: 'login' | 'register' };
 type AuthField = 'fullName' | 'email' | 'password' | 'confirmPassword';
 type AuthErrors = Partial<Record<AuthField, string>>;
 type RedirectLocation = { pathname?: string };
+
+function makePosterColumns(movies: Movie[]): Movie[][] {
+  const posters = movies.filter((movie) => movie.poster.trim());
+  if (posters.length === 0) return [];
+
+  return Array.from({ length: 6 }, (_, columnIndex) =>
+    Array.from({ length: 8 }, (_, posterIndex) =>
+      posters[(columnIndex * 7 + posterIndex * 5) % posters.length],
+    ),
+  );
+}
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -29,6 +42,24 @@ function AuthPage({ mode }: AuthPageProps) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errors, setErrors] = useState<AuthErrors>({});
+  const [movies, setMovies] = useState<Movie[]>([]);
+
+  useEffect(() => {
+    if (isRegister) return;
+
+    let active = true;
+    void movieService.loadMovies()
+      .then((loadedMovies) => {
+        if (active) setMovies(loadedMovies);
+      })
+      .catch(() => {
+        if (active) setMovies([]);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isRegister]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -65,8 +96,37 @@ function AuthPage({ mode }: AuthPageProps) {
     return errors[field];
   }
 
+  const posterColumns = isRegister ? [] : makePosterColumns(movies);
+
   return (
-    <main className="auth-page" aria-labelledby="auth-title">
+    <main className={`auth-page${isRegister ? '' : ' auth-page-login'}`} aria-labelledby="auth-title">
+      {!isRegister && posterColumns.length > 0 && (
+        <div className="auth-poster-wall" aria-hidden="true">
+          {posterColumns.map((column, columnIndex) => (
+            <div
+              className={`auth-poster-column ${columnIndex % 2 === 0 ? 'auth-poster-column-up' : 'auth-poster-column-down'}`}
+              key={`poster-column-${columnIndex}`}
+            >
+              <div className="auth-poster-track">
+                {[0, 1].map((copy) => (
+                  <div className="auth-poster-group" key={`poster-group-${copy}`}>
+                    {column.map((movie, posterIndex) => (
+                      <img
+                        className="auth-background-poster"
+                        src={movie.poster}
+                        alt=""
+                        loading={posterIndex < 2 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        key={`${copy}-${movie.id}-${posterIndex}`}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
       <section className="auth-card">
         <Link className="auth-brand" to="/login" aria-label="CineVault sign in">
           <span className="brand-mark" aria-hidden="true"><Clapperboard size={21} /></span>
